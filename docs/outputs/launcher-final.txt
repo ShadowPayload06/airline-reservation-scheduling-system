@@ -1,0 +1,4 @@
+Actual Start_Airline.bat returned exit code 0. Windows default-browser os.startfile dispatch observed in order:
+http://127.0.0.1:5055/
+http://127.0.0.1:5055/database-demo
+Both URLs returned HTTP 200. Live PostgreSQL readiness passed. Existing server reused. Window placement is controlled by the default browser.

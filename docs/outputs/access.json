@@ -1,0 +1,11 @@
+{
+  "passed": [
+    "Register, sign in, save profile and sign out.",
+    "Registration fixes role and demo entitlement on the server.",
+    "CSRF required; authentication rotates token; HttpOnly and SameSite=Strict cookie.",
+    "A passenger cannot list another user's bookings, export their ticket, cancel their booking, open admin/staff routes or read the demo workflow.",
+    "Invalid dates, sort keys and itinerary inputs rejected.",
+    "Parameterized SQL stores punctuation and angle brackets as literal text.",
+    "Same-origin content policy and framing restriction returned."
+  ]
+}

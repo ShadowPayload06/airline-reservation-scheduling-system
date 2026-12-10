@@ -1,0 +1,29 @@
+{
+  "mode": "fixture",
+  "platform": "win32",
+  "chrome": "158.0.8127.108",
+  "viewport": "1228 × 690 CSS pixels, deviceScaleFactor 1.25",
+  "load_ms": [
+    307,
+    79,
+    87,
+    75,
+    69
+  ],
+  "search_ms": [
+    1560,
+    2100,
+    2094,
+    1120,
+    2109
+  ],
+  "checks": [
+    "Search button above fold in five runs",
+    "Keyboard skip link enters the main region",
+    "Tab 2 shows the exact Tab 1 payment ID without a document reload",
+    "The live-follow panel also displays related booking row evidence",
+    "605 CSS pixel split-screen layout fits each tab; search remains above the fold",
+    "Signing out in Tab 1 removes protected rows from Tab 2",
+    "No uncaught browser JavaScript errors"
+  ]
+}

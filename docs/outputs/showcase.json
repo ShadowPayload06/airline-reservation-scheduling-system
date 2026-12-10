@@ -1,0 +1,273 @@
+{
+  "reference": "3d9a3c8a-cbc6-4c0a-ad8b-9a7dd5b713e5",
+  "booking": {
+    "evidence": [
+      {
+        "new_row": {
+          "baggage": 0,
+          "bags": 0,
+          "base": 4850,
+          "cabin": "Economy",
+          "created": "2026-12-06T18:40:13.737321+05:30",
+          "discount": 0,
+          "flight_id": 1,
+          "ref": "3d9a3c8a-cbc6-4c0a-ad8b-9a7dd5b713e5",
+          "status": "Confirmed",
+          "total": 4850
+        },
+        "old_row": null,
+        "relation": "booking",
+        "row_key": "3d9a3c8a-cbc6-4c0a-ad8b-9a7dd5b713e5/1"
+      },
+      {
+        "new_row": {
+          "active": true,
+          "flight_id": 1,
+          "label": "3A",
+          "ref": "3d9a3c8a-cbc6-4c0a-ad8b-9a7dd5b713e5"
+        },
+        "old_row": null,
+        "relation": "seat",
+        "row_key": "3d9a3c8a-cbc6-4c0a-ad8b-9a7dd5b713e5/3A/1"
+      }
+    ],
+    "id": "3e1313b8-5417-4d83-889c-8d8dd5c0ac87",
+    "keys": "flight.id → booking.flight_id · booking.ref → seat.ref · one_active_seat",
+    "kind": "Booking",
+    "outcome": "Committed",
+    "reason": "All checks passed in the transaction.",
+    "recorded": "2026-12-06T18:40:13.755382+05:30",
+    "related": [
+      {
+        "id": "39443b34-aac9-4f59-a7c2-5fe1a3fcaf70",
+        "kind": "Payment",
+        "new_row": {
+          "amount": 4850,
+          "created": "2026-12-06T18:40:13.737321+05:30",
+          "method": "Simulated",
+          "ref": "3d9a3c8a-cbc6-4c0a-ad8b-9a7dd5b713e5"
+        },
+        "old_row": null,
+        "relation": "payment",
+        "row_key": "3d9a3c8a-cbc6-4c0a-ad8b-9a7dd5b713e5"
+      },
+      {
+        "id": "39443b34-aac9-4f59-a7c2-5fe1a3fcaf70",
+        "kind": "Payment",
+        "new_row": {
+          "id": 21,
+          "message": "Simulated payment received. Your seats are confirmed.",
+          "ref": "3d9a3c8a-cbc6-4c0a-ad8b-9a7dd5b713e5"
+        },
+        "old_row": null,
+        "relation": "notice",
+        "row_key": "3d9a3c8a-cbc6-4c0a-ad8b-9a7dd5b713e5/21"
+      }
+    ],
+    "request": {
+      "cabin": "Economy",
+      "checkout_key": "336eef73-fd33-47c4-b0f2-15363ca12b22",
+      "legs": [
+        {
+          "bags": 0,
+          "flight": 1,
+          "quoted": 4850,
+          "seats": [
+            "3A"
+          ]
+        }
+      ],
+      "mode": "one-way",
+      "reference": "3d9a3c8a-cbc6-4c0a-ad8b-9a7dd5b713e5",
+      "references": [
+        "3d9a3c8a-cbc6-4c0a-ad8b-9a7dd5b713e5"
+      ],
+      "simulation": "approve"
+    },
+    "sql": "-- Illustrative call; arguments are placeholders.\nCALL reserve(ref, passenger, flight, cabin, seats, bags);",
+    "steps": [
+      "Lock the flight row to order concurrent requests.",
+      "Check seat labels, cabin and fare in reserve.",
+      "Insert the booking and each active seat under one reference."
+    ]
+  },
+  "payment": {
+    "evidence": [
+      {
+        "new_row": {
+          "amount": 4850,
+          "created": "2026-12-06T18:40:13.737321+05:30",
+          "method": "Simulated",
+          "ref": "3d9a3c8a-cbc6-4c0a-ad8b-9a7dd5b713e5"
+        },
+        "old_row": null,
+        "relation": "payment",
+        "row_key": "3d9a3c8a-cbc6-4c0a-ad8b-9a7dd5b713e5"
+      },
+      {
+        "new_row": {
+          "id": 21,
+          "message": "Simulated payment received. Your seats are confirmed.",
+          "ref": "3d9a3c8a-cbc6-4c0a-ad8b-9a7dd5b713e5"
+        },
+        "old_row": null,
+        "relation": "notice",
+        "row_key": "3d9a3c8a-cbc6-4c0a-ad8b-9a7dd5b713e5/21"
+      }
+    ],
+    "id": "39443b34-aac9-4f59-a7c2-5fe1a3fcaf70",
+    "keys": "booking.ref → payment.ref → notice.ref · payment_notice",
+    "kind": "Payment",
+    "outcome": "Committed",
+    "reason": "All checks passed in the transaction.",
+    "recorded": "2026-12-06T18:40:13.773427+05:30",
+    "related": [
+      {
+        "id": "3e1313b8-5417-4d83-889c-8d8dd5c0ac87",
+        "kind": "Booking",
+        "new_row": {
+          "baggage": 0,
+          "bags": 0,
+          "base": 4850,
+          "cabin": "Economy",
+          "created": "2026-12-06T18:40:13.737321+05:30",
+          "discount": 0,
+          "flight_id": 1,
+          "ref": "3d9a3c8a-cbc6-4c0a-ad8b-9a7dd5b713e5",
+          "status": "Confirmed",
+          "total": 4850
+        },
+        "old_row": null,
+        "relation": "booking",
+        "row_key": "3d9a3c8a-cbc6-4c0a-ad8b-9a7dd5b713e5/1"
+      },
+      {
+        "id": "3e1313b8-5417-4d83-889c-8d8dd5c0ac87",
+        "kind": "Booking",
+        "new_row": {
+          "active": true,
+          "flight_id": 1,
+          "label": "3A",
+          "ref": "3d9a3c8a-cbc6-4c0a-ad8b-9a7dd5b713e5"
+        },
+        "old_row": null,
+        "relation": "seat",
+        "row_key": "3d9a3c8a-cbc6-4c0a-ad8b-9a7dd5b713e5/3A/1"
+      }
+    ],
+    "request": {
+      "cabin": "Economy",
+      "checkout_key": "336eef73-fd33-47c4-b0f2-15363ca12b22",
+      "legs": [
+        {
+          "bags": 0,
+          "flight": 1,
+          "quoted": 4850,
+          "seats": [
+            "3A"
+          ]
+        }
+      ],
+      "mode": "one-way",
+      "reference": "3d9a3c8a-cbc6-4c0a-ad8b-9a7dd5b713e5",
+      "references": [
+        "3d9a3c8a-cbc6-4c0a-ad8b-9a7dd5b713e5"
+      ],
+      "simulation": "approve"
+    },
+    "sql": "-- Runs inside the same transaction as reserve.\nCALL settle(ref, approved);",
+    "steps": [
+      "Read the amount stored on the booking.",
+      "Settle the simulation or raise a payment exception.",
+      "On approval, the payment trigger writes a notification."
+    ]
+  },
+  "cancel": {
+    "evidence": [
+      {
+        "new_row": {
+          "baggage": 0,
+          "bags": 0,
+          "base": 4850,
+          "cabin": "Economy",
+          "created": "2026-12-06T18:40:13.737321+05:30",
+          "discount": 0,
+          "flight_id": 1,
+          "ref": "3d9a3c8a-cbc6-4c0a-ad8b-9a7dd5b713e5",
+          "status": "Cancelled",
+          "total": 4850
+        },
+        "old_row": {
+          "baggage": 0,
+          "bags": 0,
+          "base": 4850,
+          "cabin": "Economy",
+          "created": "2026-12-06T18:40:13.737321+05:30",
+          "discount": 0,
+          "flight_id": 1,
+          "ref": "3d9a3c8a-cbc6-4c0a-ad8b-9a7dd5b713e5",
+          "status": "Confirmed",
+          "total": 4850
+        },
+        "relation": "booking",
+        "row_key": "3d9a3c8a-cbc6-4c0a-ad8b-9a7dd5b713e5/1"
+      },
+      {
+        "new_row": {
+          "active": false,
+          "flight_id": 1,
+          "label": "3A",
+          "ref": "3d9a3c8a-cbc6-4c0a-ad8b-9a7dd5b713e5"
+        },
+        "old_row": {
+          "active": true,
+          "flight_id": 1,
+          "label": "3A",
+          "ref": "3d9a3c8a-cbc6-4c0a-ad8b-9a7dd5b713e5"
+        },
+        "relation": "seat",
+        "row_key": "3d9a3c8a-cbc6-4c0a-ad8b-9a7dd5b713e5/3A/1"
+      },
+      {
+        "new_row": {
+          "amount": 4850,
+          "created": "2026-12-06T18:40:29.983899+05:30",
+          "ref": "3d9a3c8a-cbc6-4c0a-ad8b-9a7dd5b713e5",
+          "status": "Simulated refund issued"
+        },
+        "old_row": null,
+        "relation": "refund",
+        "row_key": "3d9a3c8a-cbc6-4c0a-ad8b-9a7dd5b713e5"
+      },
+      {
+        "new_row": {
+          "id": 22,
+          "message": "Cancellation complete. Simulated refund issued.",
+          "ref": "3d9a3c8a-cbc6-4c0a-ad8b-9a7dd5b713e5"
+        },
+        "old_row": null,
+        "relation": "notice",
+        "row_key": "3d9a3c8a-cbc6-4c0a-ad8b-9a7dd5b713e5/22"
+      }
+    ],
+    "id": "b475835b-7700-4c3b-96a1-26e28defda07",
+    "keys": "booking.ref → seat.ref · payment.ref → refund.ref · refund_notice",
+    "kind": "Cancellation",
+    "outcome": "Committed",
+    "reason": "All checks passed in the transaction.",
+    "recorded": "2026-12-06T18:40:29.989292+05:30",
+    "related": [],
+    "request": {
+      "reference": "3d9a3c8a-cbc6-4c0a-ad8b-9a7dd5b713e5",
+      "references": [
+        "3d9a3c8a-cbc6-4c0a-ad8b-9a7dd5b713e5"
+      ]
+    },
+    "sql": "-- The refund primary key permits one refund per payment.\nCALL cancel_booking(ref, passenger);",
+    "steps": [
+      "Lock the passenger’s booking and check its status.",
+      "Release each active seat and record the cancellation.",
+      "Insert one simulated refund and notify the passenger."
+    ]
+  }
+}

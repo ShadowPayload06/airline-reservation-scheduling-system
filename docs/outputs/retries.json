@@ -1,0 +1,7 @@
+{
+  "verified": [
+    "Two concurrent retries returned identical action IDs and one payment.",
+    "Changing a paid key's payload was rejected.",
+    "A taken seat on leg two rolled back every leg, seat, payment and notice."
+  ]
+}

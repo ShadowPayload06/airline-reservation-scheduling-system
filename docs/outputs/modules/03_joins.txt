@@ -1,0 +1,52 @@
+ number |    model     | occupied 
+--------+--------------+----------
+ AL 201 | ATR 72       |        1
+ AL 203 | Airbus A320  |        0
+ AL 205 | Embraer E190 |        1
+ AL 207 | ATR 72       |        0
+ AL 209 | Airbus A320  |        1
+ AL 211 | Embraer E190 |        0
+ AL 213 | ATR 72       |        1
+ AL 215 | Airbus A320  |        0
+ AL 217 | Embraer E190 |        1
+ AL 219 | ATR 72       |        0
+ AL 301 | Airbus A320  |        0
+ AL 303 | Embraer E190 |        0
+ AL 305 | ATR 72       |        0
+ AL 307 | ATR 72       |        0
+ AL 309 | ATR 72       |        0
+ AL 311 | ATR 72       |        0
+ AL 313 | ATR 72       |        0
+ AL 315 | ATR 72       |        0
+ AL 317 | Airbus A320  |        0
+(19 rows)
+
+ origin 
+--------
+ HYD
+ CCU
+ PNQ
+ DEL
+ GOI
+ BOM
+ MAA
+ MYQ
+ BLR
+ COK
+(10 rows)
+
+ origin 
+--------
+ GOI
+ MAA
+ HYD
+ BLR
+ DEL
+ BOM
+(6 rows)
+
+ code 
+------
+ MYQ
+(1 row)
+

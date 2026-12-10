@@ -1,0 +1,443 @@
+{
+  "server": "19.0",
+  "schema": "public",
+  "tables": {
+    "account": {
+      "columns": [
+        "id",
+        "email",
+        "display_name",
+        "password_hash",
+        "role",
+        "can_demo",
+        "enabled"
+      ],
+      "pk": [
+        "id"
+      ],
+      "fk": []
+    },
+    "action_log": {
+      "columns": [
+        "id",
+        "actor",
+        "kind",
+        "request",
+        "outcome",
+        "reason",
+        "recorded"
+      ],
+      "pk": [
+        "id"
+      ],
+      "fk": [
+        {
+          "columns": [
+            "actor"
+          ],
+          "target": "account",
+          "references": [
+            "id"
+          ],
+          "optional": true
+        }
+      ]
+    },
+    "aircraft": {
+      "columns": [
+        "id",
+        "registration",
+        "model",
+        "seat_rows",
+        "amenities",
+        "details"
+      ],
+      "pk": [
+        "id"
+      ],
+      "fk": []
+    },
+    "airport": {
+      "columns": [
+        "code",
+        "city",
+        "name",
+        "lat",
+        "lon"
+      ],
+      "pk": [
+        "code"
+      ],
+      "fk": []
+    },
+    "booking": {
+      "columns": [
+        "ref",
+        "account_id",
+        "flight_id",
+        "cabin",
+        "bags",
+        "base",
+        "baggage",
+        "discount",
+        "total",
+        "status",
+        "created"
+      ],
+      "pk": [
+        "ref"
+      ],
+      "fk": [
+        {
+          "columns": [
+            "account_id"
+          ],
+          "target": "account",
+          "references": [
+            "id"
+          ],
+          "optional": false
+        },
+        {
+          "columns": [
+            "flight_id"
+          ],
+          "target": "flight",
+          "references": [
+            "id"
+          ],
+          "optional": false
+        }
+      ]
+    },
+    "cabin_catalog": {
+      "columns": [
+        "name",
+        "amenities"
+      ],
+      "pk": [],
+      "fk": []
+    },
+    "connection_rule": {
+      "columns": [
+        "first_leg",
+        "second_leg"
+      ],
+      "pk": [
+        "first_leg",
+        "second_leg"
+      ],
+      "fk": [
+        {
+          "columns": [
+            "first_leg"
+          ],
+          "target": "flight",
+          "references": [
+            "id"
+          ],
+          "optional": false
+        },
+        {
+          "columns": [
+            "second_leg"
+          ],
+          "target": "flight",
+          "references": [
+            "id"
+          ],
+          "optional": false
+        }
+      ]
+    },
+    "crew": {
+      "columns": [
+        "id",
+        "callsign",
+        "supervisor"
+      ],
+      "pk": [
+        "id"
+      ],
+      "fk": [
+        {
+          "columns": [
+            "supervisor"
+          ],
+          "target": "crew",
+          "references": [
+            "id"
+          ],
+          "optional": true
+        }
+      ]
+    },
+    "duty": {
+      "columns": [
+        "flight_id",
+        "crew_id",
+        "slot"
+      ],
+      "pk": [
+        "flight_id",
+        "crew_id"
+      ],
+      "fk": [
+        {
+          "columns": [
+            "crew_id"
+          ],
+          "target": "crew",
+          "references": [
+            "id"
+          ],
+          "optional": false
+        },
+        {
+          "columns": [
+            "flight_id"
+          ],
+          "target": "flight",
+          "references": [
+            "id"
+          ],
+          "optional": false
+        }
+      ]
+    },
+    "evidence": {
+      "columns": [
+        "id",
+        "action_id",
+        "relation",
+        "row_key",
+        "old_row",
+        "new_row"
+      ],
+      "pk": [
+        "id"
+      ],
+      "fk": [
+        {
+          "columns": [
+            "action_id"
+          ],
+          "target": "action_log",
+          "references": [
+            "id"
+          ],
+          "optional": false
+        }
+      ]
+    },
+    "fare_history": {
+      "columns": [
+        "id",
+        "flight_id",
+        "old_fare",
+        "new_fare",
+        "changed"
+      ],
+      "pk": [
+        "id"
+      ],
+      "fk": [
+        {
+          "columns": [
+            "flight_id"
+          ],
+          "target": "flight",
+          "references": [
+            "id"
+          ],
+          "optional": true
+        }
+      ]
+    },
+    "flight": {
+      "columns": [
+        "id",
+        "number",
+        "origin",
+        "destination",
+        "plane",
+        "departure",
+        "arrival",
+        "fare"
+      ],
+      "pk": [
+        "id"
+      ],
+      "fk": [
+        {
+          "columns": [
+            "destination"
+          ],
+          "target": "airport",
+          "references": [
+            "code"
+          ],
+          "optional": false
+        },
+        {
+          "columns": [
+            "origin"
+          ],
+          "target": "airport",
+          "references": [
+            "code"
+          ],
+          "optional": false
+        },
+        {
+          "columns": [
+            "plane"
+          ],
+          "target": "aircraft",
+          "references": [
+            "id"
+          ],
+          "optional": false
+        }
+      ]
+    },
+    "notice": {
+      "columns": [
+        "id",
+        "ref",
+        "message"
+      ],
+      "pk": [
+        "id"
+      ],
+      "fk": [
+        {
+          "columns": [
+            "ref"
+          ],
+          "target": "booking",
+          "references": [
+            "ref"
+          ],
+          "optional": false
+        }
+      ]
+    },
+    "payment": {
+      "columns": [
+        "ref",
+        "amount",
+        "method",
+        "created"
+      ],
+      "pk": [
+        "ref"
+      ],
+      "fk": [
+        {
+          "columns": [
+            "ref"
+          ],
+          "target": "booking",
+          "references": [
+            "ref"
+          ],
+          "optional": false
+        }
+      ]
+    },
+    "premium_catalog": {
+      "columns": [
+        "name",
+        "amenities",
+        "lounge"
+      ],
+      "pk": [],
+      "fk": []
+    },
+    "refund": {
+      "columns": [
+        "ref",
+        "amount",
+        "status",
+        "created"
+      ],
+      "pk": [
+        "ref"
+      ],
+      "fk": [
+        {
+          "columns": [
+            "ref"
+          ],
+          "target": "payment",
+          "references": [
+            "ref"
+          ],
+          "optional": false
+        }
+      ]
+    },
+    "seat": {
+      "columns": [
+        "ref",
+        "flight_id",
+        "label",
+        "active"
+      ],
+      "pk": [
+        "ref",
+        "label"
+      ],
+      "fk": [
+        {
+          "columns": [
+            "flight_id"
+          ],
+          "target": "flight",
+          "references": [
+            "id"
+          ],
+          "optional": false
+        },
+        {
+          "columns": [
+            "ref"
+          ],
+          "target": "booking",
+          "references": [
+            "ref"
+          ],
+          "optional": false
+        }
+      ]
+    },
+    "widebody": {
+      "columns": [
+        "plane",
+        "aisles"
+      ],
+      "pk": [
+        "plane"
+      ],
+      "fk": [
+        {
+          "columns": [
+            "plane"
+          ],
+          "target": "aircraft",
+          "references": [
+            "id"
+          ],
+          "optional": false
+        }
+      ]
+    }
+  },
+  "inheritance": [
+    {
+      "child": "premium_catalog",
+      "parent": "cabin_catalog"
+    }
+  ]
+}

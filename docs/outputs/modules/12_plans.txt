@@ -1,0 +1,26 @@
+                                                       QUERY PLAN                                                       
+------------------------------------------------------------------------------------------------------------------------
+ Index Scan using route_depart on flight  (cost=0.15..8.18 rows=1 width=4) (actual time=0.074..0.082 rows=3.00 loops=1)
+   Index Cond: (((origin)::text = 'BLR'::text) AND ((destination)::text = 'DEL'::text))
+   Filter: ((departure)::date = (CURRENT_DATE + 7))
+   Rows Removed by Filter: 2
+   Index Searches: 1
+   Buffers: shared hit=2
+ Planning:
+   Buffers: shared hit=156
+ Planning Time: 4.162 ms
+ Execution Time: 0.176 ms
+(10 rows)
+
+                                                                            QUERY PLAN                                                                             
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Index Scan using route_depart on flight  (cost=0.16..8.19 rows=1 width=4) (actual time=0.043..0.045 rows=3.00 loops=1)
+   Index Cond: (((origin)::text = 'BLR'::text) AND ((destination)::text = 'DEL'::text) AND (departure >= (CURRENT_DATE + 7)) AND (departure < (CURRENT_DATE + 8)))
+   Index Searches: 1
+   Buffers: shared hit=5
+ Planning:
+   Buffers: shared hit=6
+ Planning Time: 0.258 ms
+ Execution Time: 0.078 ms
+(8 rows)
+

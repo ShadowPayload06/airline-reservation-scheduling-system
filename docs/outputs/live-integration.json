@@ -1,0 +1,11 @@
+{
+  "database": "airline_test_b3194e004e2c",
+  "cases": [
+    "Checkout, invoice, trigger row images and owned workflow",
+    "Decline preserves failure evidence and clears every business write",
+    "Cancellation releases seats, issues one refund and preserves prior evidence",
+    "Two simultaneous users compete for the final cabin seat",
+    "Crew and aircraft overlap roll back; disjoint reschedule commits",
+    "Action ownership, demo entitlement and unauthenticated denial"
+  ]
+}

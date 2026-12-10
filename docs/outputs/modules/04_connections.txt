@@ -1,0 +1,33 @@
+ first_leg | second_leg | origin | via | destination 
+-----------+------------+--------+-----+-------------
+         1 |          5 | BLR    | DEL | CCU
+         6 |          7 | MYQ    | HYD | MAA
+        11 |          8 | BLR    | BOM | COK
+        14 |         16 | BLR    | DEL | CCU
+(4 rows)
+
+ code 
+------
+ BLR
+ DEL
+ BOM
+ MAA
+ HYD
+ MYQ
+ GOI
+(7 rows)
+
+ callsign | depth 
+----------+-------
+ Team 01  |     0
+ Team 02  |     1
+ Team 03  |     1
+ Team 04  |     1
+ Team 05  |     1
+ Team 06  |     1
+ Team 07  |     1
+ Team 08  |     1
+ Team 09  |     1
+ Team 10  |     1
+(10 rows)
+

@@ -1,0 +1,6 @@
+   city    | daily 
+-----------+-------
+ Bengaluru |     8
+ Mysuru    |     3
+(2 rows)
+

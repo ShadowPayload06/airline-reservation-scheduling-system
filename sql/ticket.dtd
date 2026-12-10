@@ -1,0 +1,6 @@
+<!ELEMENT ticket (flight,origin,destination,total)>
+<!ATTLIST ticket reference CDATA #REQUIRED validity CDATA #IMPLIED>
+<!ELEMENT flight (#PCDATA)>
+<!ELEMENT origin (#PCDATA)>
+<!ELEMENT destination (#PCDATA)>
+<!ELEMENT total (#PCDATA)>

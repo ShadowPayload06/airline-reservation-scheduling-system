@@ -1,0 +1,63 @@
+                                                           QUERY PLAN                                                           
+--------------------------------------------------------------------------------------------------------------------------------
+ HashAggregate  (cost=6100.00..6100.20 rows=20 width=12) (actual time=190.668..190.701 rows=20.00 loops=1)
+   Group Key: sales.route
+   Batches: 1  Memory Usage: 32kB
+   Buffers: shared hit=1300
+   ->  Append  (cost=0.00..4900.00 rows=240000 width=8) (actual time=0.040..104.210 rows=240000.00 loops=1)
+         Buffers: shared hit=1300
+         ->  Seq Scan on sh0 sales_1  (cost=0.00..1110.00 rows=72000 width=8) (actual time=0.039..16.916 rows=72000.00 loops=1)
+               Buffers: shared hit=390
+         ->  Seq Scan on sh1 sales_2  (cost=0.00..1110.00 rows=72000 width=8) (actual time=0.039..17.843 rows=72000.00 loops=1)
+               Buffers: shared hit=390
+         ->  Seq Scan on sh2 sales_3  (cost=0.00..555.00 rows=36000 width=8) (actual time=0.110..9.849 rows=36000.00 loops=1)
+               Buffers: shared hit=195
+         ->  Seq Scan on sh3 sales_4  (cost=0.00..925.00 rows=60000 width=8) (actual time=0.054..15.388 rows=60000.00 loops=1)
+               Buffers: shared hit=325
+ Planning:
+   Buffers: shared hit=72
+ Planning Time: 1.815 ms
+ Execution Time: 190.873 ms
+(18 rows)
+
+                                                                        QUERY PLAN                                                                        
+----------------------------------------------------------------------------------------------------------------------------------------------------------
+ Finalize GroupAggregate  (cost=2500.69..2502.47 rows=20 width=12) (actual time=266.438..292.561 rows=20.00 loops=1)
+   Group Key: sales.route
+   Buffers: shared hit=1332
+   ->  Gather Merge  (cost=2500.69..2501.87 rows=80 width=12) (actual time=266.408..292.513 rows=50.00 loops=1)
+         Workers Planned: 4
+         Workers Launched: 4
+         Buffers: shared hit=1332
+         ->  Sort  (cost=2500.63..2500.68 rows=20 width=12) (actual time=86.564..86.568 rows=10.00 loops=5)
+               Sort Key: sales.route
+               Sort Method: quicksort  Memory: 25kB
+               Buffers: shared hit=1332
+               Worker 0:  Sort Method: quicksort  Memory: 25kB
+               Worker 1:  Sort Method: quicksort  Memory: 25kB
+               Worker 2:  Sort Method: quicksort  Memory: 25kB
+               Worker 3:  Sort Method: quicksort  Memory: 25kB
+               ->  Partial HashAggregate  (cost=2500.00..2500.20 rows=20 width=12) (actual time=86.462..86.468 rows=10.00 loops=5)
+                     Group Key: sales.route
+                     Batches: 1  Memory Usage: 32kB
+                     Buffers: shared hit=1300
+                     Worker 0:  Batches: 1  Memory Usage: 32kB
+                     Worker 1:  Batches: 1  Memory Usage: 32kB
+                     Worker 2:  Batches: 1  Memory Usage: 32kB
+                     Worker 3:  Batches: 1  Memory Usage: 32kB
+                     ->  Parallel Append  (cost=0.00..2200.00 rows=60000 width=8) (actual time=0.038..50.167 rows=48000.00 loops=5)
+                           Buffers: shared hit=1300
+                           ->  Parallel Seq Scan on sh0 sales_1  (cost=0.00..570.00 rows=18000 width=8) (actual time=0.032..8.084 rows=14400.00 loops=5)
+                                 Buffers: shared hit=390
+                           ->  Parallel Seq Scan on sh1 sales_2  (cost=0.00..570.00 rows=18000 width=8) (actual time=1.722..17.307 rows=36000.00 loops=2)
+                                 Buffers: shared hit=390
+                           ->  Parallel Seq Scan on sh3 sales_4  (cost=0.00..475.00 rows=15000 width=8) (actual time=0.014..61.401 rows=60000.00 loops=1)
+                                 Buffers: shared hit=325
+                           ->  Parallel Seq Scan on sh2 sales_3  (cost=0.00..285.00 rows=9000 width=8) (actual time=0.006..6.992 rows=36000.00 loops=1)
+                                 Buffers: shared hit=195
+ Planning:
+   Buffers: shared hit=3
+ Planning Time: 0.142 ms
+ Execution Time: 292.682 ms
+(37 rows)
+

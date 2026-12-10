@@ -1,0 +1,10 @@
+{
+  "verified": [
+    "Every archive member extracted byte-for-byte.",
+    "Private state, backups, caches and venv excluded by allowlist.",
+    "Fresh project-local Python environment installed the pinned requirements; pip check passed.",
+    "Fresh PostgreSQL cluster provisioned from submitted setup and SQL scripts.",
+    "Extracted Flask app passed search, checkout, replay, workflow and refund checks.",
+    "Separate HTTP process served both pages, main.js, live health and airport data."
+  ]
+}

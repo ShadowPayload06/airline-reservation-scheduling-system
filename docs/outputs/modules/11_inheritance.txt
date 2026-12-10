@@ -1,0 +1,16 @@
+    tableoid     |   name   
+-----------------+----------
+ cabin_catalog   | Standard
+ premium_catalog | Premium
+(2 rows)
+
+   name   | amenities 
+----------+-----------
+ Standard | {Water}
+(1 row)
+
+  name   |    amenities    
+---------+-----------------
+ Premium | {Meal,Priority}
+(1 row)
+

@@ -1,0 +1,5 @@
+[
+  "Browser registration and profile rendering retained literal punctuation and angle brackets.",
+  "Shared HTML escaper produced one text node and no markup children.",
+  "Upcoming, completed and cancelled filters rendered live records; completed trips suppressed cancellation; refunded trips showed refund status."
+]

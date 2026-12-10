@@ -1,0 +1,14 @@
+                 ref                  | json_origin | xml_origin 
+--------------------------------------+-------------+------------
+ a037b973-0f7d-5d09-8d6e-22335fa0fdc6 | BLR         | BLR
+ 545ba100-75d3-5eeb-ab0b-f95aa2688f9a | BLR         | BLR
+ 5297b513-d920-5d31-994f-7877958ddf6d | BLR         | BLR
+ ac9b0f2f-ab78-5704-af82-279e90b9b62d | DEL         | DEL
+ 46970076-e56e-519a-b6fa-0b6d701d2f47 | DEL         | DEL
+ 91d809a2-5c04-5f57-b98d-42eba8a8632e | MYQ         | MYQ
+ 0ea49630-e4ef-5b84-b9de-e768b165c14f | HYD         | HYD
+ 0af4ed24-01e6-5f9f-a748-87a0796b318d | BOM         | BOM
+ e753ceab-7874-5942-8f15-40ea5994b3a6 | GOI         | GOI
+ 68cbeefd-c120-56f3-acf3-68996722e463 | MAA         | MAA
+(10 rows)
+

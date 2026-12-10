@@ -1,0 +1,10 @@
+{
+  "url": "http://127.0.0.1:5055",
+  "reference": "3d9a3c8a-cbc6-4c0a-ad8b-9a7dd5b713e5",
+  "payment_action": "39443b34-aac9-4f59-a7c2-5fe1a3fcaf70",
+  "checks": [
+    "Refunded itinerary rendered with departure, arrival and duration.",
+    "Owned invoice visible.",
+    "Pinned stored payment evidence visible in second tab."
+  ]
+}

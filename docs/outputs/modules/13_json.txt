@@ -1,0 +1,28 @@
+ registration | service  
+--------------+----------
+ VT-ALA       | domestic
+ VT-ALB       | domestic
+ VT-ALC       | domestic
+ VT-ALD       | domestic
+ VT-ALE       | domestic
+ VT-ALF       | domestic
+ VT-ALG       | domestic
+ VT-ALH       | domestic
+ VT-ALI       | domestic
+ VT-ALJ       | domestic
+(10 rows)
+
+ registration |                      updated                      
+--------------+---------------------------------------------------
+ VT-ALA       | {"service": "domestic", "inspection": "complete"}
+ VT-ALB       | {"service": "domestic", "inspection": "complete"}
+ VT-ALC       | {"service": "domestic", "inspection": "complete"}
+ VT-ALD       | {"service": "domestic", "inspection": "complete"}
+ VT-ALE       | {"service": "domestic", "inspection": "complete"}
+ VT-ALF       | {"service": "domestic", "inspection": "complete"}
+ VT-ALG       | {"service": "domestic", "inspection": "complete"}
+ VT-ALH       | {"service": "domestic", "inspection": "complete"}
+ VT-ALI       | {"service": "domestic", "inspection": "complete"}
+ VT-ALJ       | {"service": "domestic", "inspection": "complete"}
+(10 rows)
+

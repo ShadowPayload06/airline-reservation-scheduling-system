@@ -1,0 +1,22 @@
+ id 
+----
+  1
+(1 row)
+
+ pg_advisory_xact_lock 
+-----------------------
+ 
+(1 row)
+
+   locktype    |      mode       | granted 
+---------------+-----------------+---------
+ relation      | RowShareLock    | t
+ relation      | RowShareLock    | t
+ relation      | RowShareLock    | t
+ relation      | AccessShareLock | t
+ relation      | RowShareLock    | t
+ relation      | RowShareLock    | t
+ virtualxid    | ExclusiveLock   | t
+ transactionid | ExclusiveLock   | t
+(8 rows)
+

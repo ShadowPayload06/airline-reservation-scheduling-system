@@ -1,0 +1,85 @@
+{
+  "1": {
+    "file": "01_schema.sql",
+    "status": "passed"
+  },
+  "2": {
+    "file": "02_subqueries.sql",
+    "status": "passed"
+  },
+  "3": {
+    "file": "03_joins.sql",
+    "status": "passed"
+  },
+  "4": {
+    "file": "04_connections.sql",
+    "status": "passed"
+  },
+  "5": {
+    "file": "05_views.sql",
+    "status": "passed"
+  },
+  "6": {
+    "file": "06_procedures.sql",
+    "status": "passed"
+  },
+  "7": {
+    "file": "07_invoices.sql",
+    "status": "passed"
+  },
+  "8": {
+    "file": "08_acid.sql",
+    "status": "passed"
+  },
+  "9": {
+    "file": "09_locking.sql",
+    "status": "passed"
+  },
+  "10": {
+    "file": "10_types.sql",
+    "status": "passed"
+  },
+  "11": {
+    "file": "11_inheritance.sql",
+    "status": "passed"
+  },
+  "12": {
+    "file": "12_plans.sql",
+    "status": "passed"
+  },
+  "13": {
+    "file": "13_json.sql",
+    "status": "passed"
+  },
+  "14": {
+    "file": "14_xml.sql",
+    "status": "passed"
+  },
+  "15": {
+    "file": "15_exchange.sql",
+    "status": "passed"
+  },
+  "16": {
+    "file": "16_triggers.sql",
+    "status": "passed"
+  },
+  "17": {
+    "file": "17_itineraries.sql",
+    "status": "passed"
+  },
+  "18": {
+    "file": "18_partitioning.sql",
+    "status": "passed",
+    "execution_ms": [
+      "190.873",
+      "292.682"
+    ],
+    "workers_launched": [
+      "4"
+    ]
+  },
+  "19": {
+    "file": "19_regions.sql",
+    "status": "passed"
+  }
+}

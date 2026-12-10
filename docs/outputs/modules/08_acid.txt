@@ -1,0 +1,5 @@
+ current_setting | count 
+-----------------+-------
+ serializable    |     5
+(1 row)
+
